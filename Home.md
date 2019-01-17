@@ -13,3 +13,9 @@ Once the buffer is populated, I need to keep track of where the "left end" of th
 To get the scrolling right, I'm gonna start with just doing a small one dimensional array in a small window.  
 
 Then make it 2 pixels high (to get the array math right)
+# 2 d woes
+Okay, so the 1d worked, but I was getting weird side-effects when going 2d...usually the screen wouldn't even update...but I also got stuff where vars were getting corrupted.
+
+played around with it, found that if I had an array bigger than 60ish, it caused the issue.  !!!  Can't move that to progmem, as I need to fill it with the string.  :(
+
+So, next iteration:  do progmem maps for each letter, then render them in place...but I'll need to be more careful about my scrolling index.  Side effect:  less memory map here!
